@@ -3,7 +3,8 @@
 ## 1.2.0 — 2026-10-20
 
 品牌与开源
-- 反色官方 PU 标志，作为应用图标（含 adaptive icon、启动页、登录页头部）
+- 反色官方启动图标（`mipmap-xxxhdpi/ic_launcher_round.png`，橙底白 pu + 第二课堂），
+  得到蓝底白 pu 的新标识；含 adaptive icon、各密度启动图标与登录页头部
 - 应用名统一为 **PU-Lite**，版本 1.2.0（versionCode 10200）
 - 仓库开源化：README / LICENSE(MIT) / CONTRIBUTING / docs
 
