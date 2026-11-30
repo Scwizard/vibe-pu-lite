@@ -1,0 +1,51 @@
+# ---- Flutter / Dart ----
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+*.lock.bak
+
+# ---- Android ----
+app/android/.gradle/
+app/android/local.properties
+app/android/key.properties
+*.jks
+*.keystore
+app/android/app/debug/
+app/android/app/profile/
+app/android/app/release/
+app/android/captures/
+
+# ---- native build output ----
+**/build/
+*.class
+*.o
+*.so.tmp
+
+# ---- secrets / credentials ----
+.env
+*.secret
+**/local_secrets.*
+**/*_state.json
+**/token*.txt
+
+# ---- reverse-engineering scratch (never commit) ----
+apktool-decoded/
+decompiled-app/
+dumps/
+*.apk
+*.dex
+*.odex
+*.vdex
+tools/tmp/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+*.swp

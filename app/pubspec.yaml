@@ -1,0 +1,24 @@
+name: pu_lite
+description: >-
+  PU-Lite — 一个轻量、无广告、可复刻的第二课堂（PocketUni）客户端。
+publish_to: 'none'
+version: 1.2.0+10200
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+  pointycastle: 3.8.0
+  qr_flutter: ^4.1.0
+  shared_preferences: ^2.2.3
+  mobile_scanner: ^7.0.0
+  image_picker: ^1.1.2
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/brand/pu_lite_logo.png
