@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'lib_api.dart';
 import 'ui_login.dart';
+import 'ui_privacy.dart';
 
 /// 设置 — 对应官方 LutSettingAct / AccountSecurityAct / ModificationPwdAct
 class SettingsPage extends StatelessWidget {
@@ -21,6 +22,9 @@ class SettingsPage extends StatelessWidget {
             () => Navigator.of(context).push(MaterialPageRoute(
                 builder: (_) => const ChangePasswordPage()))),
         const Divider(height: 20),
+        _tile(context, Icons.privacy_tip_outlined, '隐私与使用说明', '账号数据与相机权限',
+            () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => const PrivacyPage()))),
         _tile(context, Icons.info_outline, '关于', 'PU-Lite v1.2.0',
             () => showAboutDialog(
                   context: context,

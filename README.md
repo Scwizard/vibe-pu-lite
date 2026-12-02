@@ -97,7 +97,7 @@ flutter build apk --debug      # 产物 build/app/outputs/flutter-apk/app-debug.
 - [ ] 投票式评价、他人评价列表
 - [ ] 部落公告发布 / 相册上传
 - [ ] 中途签到（`apis/activity/midWay/sign`）
-- [ ] 免责声明与隐私说明页
+- [x] 免责声明与隐私说明页（设置 → 隐私与使用说明）
 
 ## 贡献
 
