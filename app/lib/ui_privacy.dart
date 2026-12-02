@@ -24,6 +24,10 @@ class PrivacyPage extends StatelessWidget {
             const Text('打开扫码页面时，应用使用相机识别二维码，可用于活动签到或签到员核销。'
                 '你可以在系统设置中管理相机权限。主动保存到相册的二维码图片可在系统相册中删除。'),
             const SizedBox(height: 20),
+            Text('自定义壁纸', style: heading),
+            const Text('从相册选择的壁纸会复制到本机应用私有目录，仅用于页面背景。'
+                '退出账号后壁纸仍保留，可在设置中的“自定义壁纸”恢复默认背景并删除已保存的壁纸。'),
+            const SizedBox(height: 20),
             Text('退出登录后', style: heading),
             const Text('退出会移除应用偏好设置中的登录凭据、账号资料和学校信息。'
                 '按账号保存的消息已读记录和已存入相册的图片会保留。'

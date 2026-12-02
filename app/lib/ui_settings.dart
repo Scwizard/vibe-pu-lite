@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'lib_api.dart';
 import 'ui_login.dart';
 import 'ui_privacy.dart';
+import 'ui_wallpaper.dart';
 
 /// 设置 — 对应官方 LutSettingAct / AccountSecurityAct / ModificationPwdAct
 class SettingsPage extends StatelessWidget {
@@ -22,6 +23,9 @@ class SettingsPage extends StatelessWidget {
             () => Navigator.of(context).push(MaterialPageRoute(
                 builder: (_) => const ChangePasswordPage()))),
         const Divider(height: 20),
+        _tile(context, Icons.wallpaper, '自定义壁纸', '从相册选择 / 恢复默认',
+            () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => const WallpaperPage()))),
         _tile(context, Icons.privacy_tip_outlined, '隐私与使用说明', '账号数据与相机权限',
             () => Navigator.of(context).push(MaterialPageRoute(
                 builder: (_) => const PrivacyPage()))),
