@@ -29,11 +29,11 @@ class SettingsPage extends StatelessWidget {
         _tile(context, Icons.privacy_tip_outlined, '隐私与使用说明', '账号数据与相机权限',
             () => Navigator.of(context).push(MaterialPageRoute(
                 builder: (_) => const PrivacyPage()))),
-        _tile(context, Icons.info_outline, '关于', 'PU-Lite v1.2.0',
+        _tile(context, Icons.info_outline, '关于', 'PU-Lite v1.2.1',
             () => showAboutDialog(
                   context: context,
                   applicationName: 'PU-Lite',
-                  applicationVersion: 'v1.2.0（对齐官方 7.1.39）',
+                  applicationVersion: 'v1.2.1（对齐官方 7.1.39）',
                   children: const [
                     Text('基于公开协议复刻的轻量客户端，'
                         '数据全部来自 PocketUni 官方服务端。'),

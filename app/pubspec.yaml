@@ -2,7 +2,7 @@ name: pu_lite
 description: >-
   PU-Lite — 一个轻量、无广告、可复刻的第二课堂（PocketUni）客户端。
 publish_to: 'none'
-version: 1.2.0+10200
+version: 1.2.1+10201
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
