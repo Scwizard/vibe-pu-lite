@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'lib_api.dart';
 import 'ui_home.dart';
 import 'ui_login.dart';
+import 'lib_wallpaper.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Api.s.load();
+  await WallpaperStore.instance.load();
   runApp(const PuLiteApp());
 }
 
@@ -17,8 +19,7 @@ class PuLiteApp extends StatefulWidget {
   State<PuLiteApp> createState() => _PuLiteAppState();
 }
 
-class _PuLiteAppState extends State<PuLiteApp>
-    with WidgetsBindingObserver {
+class _PuLiteAppState extends State<PuLiteApp> with WidgetsBindingObserver {
   bool _authLost = false;
   bool _showLostTip = false;
   bool _checking = false;
@@ -34,8 +35,8 @@ class _PuLiteAppState extends State<PuLiteApp>
       Api.s.clear();
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-              content: Text('当前登录缺少学校信息，请选择学校后重新登录')));
+          ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('当前登录缺少学校信息，请选择学校后重新登录')));
         }
       });
     }
@@ -51,9 +52,7 @@ class _PuLiteAppState extends State<PuLiteApp>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // Proactive token check when returning to foreground
-    if (state == AppLifecycleState.resumed &&
-        Api.s.loggedIn &&
-        !_checking) {
+    if (state == AppLifecycleState.resumed && Api.s.loggedIn && !_checking) {
       _checking = true;
       Api.ping().then((ok) {
         _checking = false;
@@ -74,23 +73,43 @@ class _PuLiteAppState extends State<PuLiteApp>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _showLostTip) {
         _showLostTip = false;
-        ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('登录已过期，请重新登录')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('登录已过期，请重新登录')));
       }
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'PU-Lite',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-          colorSchemeSeed: const Color(0xFF2F6BFF),
-          useMaterial3: true),
-      home: Scaffold(
-        body: Api.sessionOk ? const HomeScreen() : const LoginFlow(),
-      ),
+    return ListenableBuilder(
+      listenable: WallpaperStore.instance,
+      builder: (context, _) {
+        final wallpaper = WallpaperStore.instance.bytes;
+        return MaterialApp(
+          title: 'PU-Lite',
+          debugShowCheckedModeBanner: false,
+          theme: ThemeData(
+              scaffoldBackgroundColor:
+                  wallpaper == null ? null : Colors.transparent,
+              colorSchemeSeed: const Color(0xFF2F6BFF),
+              useMaterial3: true),
+          builder: (context, child) => Stack(fit: StackFit.expand, children: [
+            if (wallpaper != null) ...[
+              Image.memory(wallpaper,
+                  fit: BoxFit.cover,
+                  cacheWidth: 1440,
+                  gaplessPlayback: true,
+                  errorBuilder: (_, error, stack) =>
+                      const ColoredBox(color: Colors.white)),
+              const ColoredBox(color: Color(0xBFFFFFFF)),
+            ],
+            if (child != null) child,
+          ]),
+          home: Scaffold(
+            body: Api.sessionOk ? const HomeScreen() : const LoginFlow(),
+          ),
+        );
+      },
     );
   }
 }
