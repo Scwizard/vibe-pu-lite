@@ -4,6 +4,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 
 import 'lib_api.dart';
 import 'lib_des.dart';
+import 'ui_sign_feedback.dart';
 import 'lib_web.dart';
 import 'ui_profile_user.dart';
 
@@ -62,6 +63,52 @@ class _ScanPageState extends State<ScanPage> {
         return;
       }
     }
+  }
+
+  /// 扫到活动签到码后，学生自助签到/签退（apis/activity/signIn|signOut/…/code）
+  Future<void> _selfSign(String id, String ts, bool signOut) async {
+    final aid = int.tryParse(id);
+    if (aid == null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('活动码格式不正确')));
+      return;
+    }
+    try {
+      final msg = signOut
+          ? await Api.signOutByCode(aid, ts)
+          : await Api.signInByCode(aid, ts);
+      if (!mounted) return;
+      await showSignFeedback(
+        context,
+        ok: true,
+        title: signOut ? '签退成功' : '签到成功',
+        subtitle: '活动 $aid',
+        rows: [
+          ['时间', _nowText()],
+          ['方式', '扫码签到'],
+        ],
+        message: msg,
+        primaryLabel: '好的',
+      );
+      if (mounted) _close();
+    } catch (e) {
+      if (!mounted) return;
+      await showSignFeedback(
+        context,
+        ok: false,
+        title: signOut ? '签退失败' : '签到失败',
+        subtitle: '活动 $aid',
+        message: e.toString().replaceFirst('Exception: ', ''),
+        primaryLabel: '知道了',
+      );
+    }
+  }
+
+  String _nowText() {
+    final d = DateTime.now();
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${d.year}-${two(d.month)}-${two(d.day)} '
+        '${two(d.hour)}:${two(d.minute)}:${two(d.second)}';
   }
 
   String _fmtTs(int sec) {
@@ -200,14 +247,47 @@ class _ScanPageState extends State<ScanPage> {
                                         .toString();
                                     _lastSignUid = uid;
                                     messenger.hideCurrentSnackBar();
-                                    messenger.showSnackBar(SnackBar(
-                                        content: Text(code == '0'
-                                            ? '${signOut ? '签退' : '签到'}成功：$name（$en）'
-                                            : '${signOut ? '签退' : '签到'}失败：${msg.isEmpty ? 'code ' + code : msg}')));
+                                    final ok = code == '0';
+                                    if (!mounted) return;
+                                    // 签到员侧的结果提示：绿勾 / 红叹 + 学员 + 活动 + 时间，
+                                    // 成功时 2.6s 自动关闭，方便连续扫码
+                                    await showSignFeedback(
+                                      context,
+                                      ok: ok,
+                                      title: ok
+                                          ? (signOut ? '签退成功' : '签到成功')
+                                          : (signOut ? '签退失败' : '签到失败'),
+                                      subtitle: name.isEmpty ? 'UID $uid' : name,
+                                      rows: [
+                                        ['活动', en],
+                                        ['UID', uid],
+                                        ['时间', _nowText()],
+                                      ],
+                                      message: msg,
+                                      primaryLabel: ok ? '继续扫码' : '知道了',
+                                      autoClose: ok
+                                          ? const Duration(milliseconds: 2600)
+                                          : null,
+                                    );
+                                    if (!mounted) return;
+                                    if (ok) _close();
                                   } catch (e) {
                                     messenger.hideCurrentSnackBar();
-                                    messenger.showSnackBar(SnackBar(
-                                        content: Text('签到失败：$e')));
+                                    if (!mounted) return;
+                                    await showSignFeedback(
+                                      context,
+                                      ok: false,
+                                      title: '签到失败',
+                                      subtitle: name.isEmpty ? 'UID $uid' : name,
+                                      rows: [
+                                        ['活动', en],
+                                        ['UID', uid],
+                                      ],
+                                      message: e
+                                          .toString()
+                                          .replaceFirst('Exception: ', ''),
+                                      primaryLabel: '知道了',
+                                    );
                                   }
                                 },
                           child: Text(signOut ? '确认签退' : '确认签到')),
@@ -286,9 +366,22 @@ class _ScanPageState extends State<ScanPage> {
         ],
         extra: Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: Text('活动签到码请在对应活动详情页中完成签到',
+            child: Text(
+                type == 'activity'
+                    ? '这是活动签到码，点「立即签到」可直接完成签到'
+                    : '活动事件码，请在对应活动详情页完成签到',
                 style: const TextStyle(fontSize: 12, color: Colors.orange))),
         actions: [
+          if (type == 'activity')
+            _actBtn('立即签到', () {
+              final ts = parts.length > 2 ? parts[2] : '';
+              _selfSign(id, ts, false);
+            }),
+          if (type == 'activity')
+            _actBtn('立即签退', () {
+              final ts = parts.length > 2 ? parts[2] : '';
+              _selfSign(id, ts, true);
+            }),
           _actBtn('复制', () => _copy(raw)),
           _actBtn('关闭', _close),
         ],
