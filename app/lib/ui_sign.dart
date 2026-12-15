@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import 'lib_api.dart';
+import 'ui_sign_feedback.dart';
 import 'ui_sign_result.dart';
 
 /// 活动签到 —— 对应官方 ActivitySignGpsAct / ScanActivity
@@ -54,9 +55,29 @@ class _ActivitySignPageState extends State<ActivitySignPage> {
           ? await Api.signOutGps(widget.activityId, addr)
           : await Api.signInGps(widget.activityId, addr);
       if (!mounted) return;
-      _toast(msg);
-      Navigator.of(context).pushReplacement(MaterialPageRoute(
-          builder: (_) => SignResultPage(activityId: widget.activityId)));
+      // 完成签到的消息提示（成功/失败都给出明确结果，不再只有一个 toast）
+      final goRecords = await showSignFeedback(
+        context,
+        ok: true,
+        title: _signOut ? '签退成功' : '签到成功',
+        subtitle: widget.activityName.isEmpty
+            ? '活动 ${widget.activityId}'
+            : widget.activityName,
+        rows: [
+          ['时间', _fmtNow()],
+          ['地点', addr],
+          ['方式', '定位签到'],
+        ],
+        message: msg,
+        primaryLabel: '查看签到记录',
+        secondaryLabel: '好的',
+      );
+      if (!mounted) return;
+      setState(() => _busy = false);
+      if (goRecords) {
+        Navigator.of(context).pushReplacement(MaterialPageRoute(
+            builder: (_) => SignResultPage(activityId: widget.activityId)));
+      }
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
@@ -101,14 +122,41 @@ class _ActivitySignPageState extends State<ActivitySignPage> {
           ? await Api.signOutByCode(int.parse(id), ts, address: addr)
           : await Api.signInByCode(int.parse(id), ts, address: addr);
       if (!mounted) return;
-      _toast(msg);
-      Navigator.of(context).pushReplacement(MaterialPageRoute(
-          builder: (_) => SignResultPage(activityId: widget.activityId)));
+      // 扫码成功 → 明确的结果提示（对勾 + 活动 / 时间 / 地点）
+      final goRecords = await showSignFeedback(
+        context,
+        ok: true,
+        title: _signOut ? '签退成功' : '签到成功',
+        subtitle: widget.activityName.isEmpty
+            ? '活动 ${widget.activityId}'
+            : widget.activityName,
+        rows: [
+          ['时间', _fmtNow()],
+          ['地点', addr.isEmpty ? '未填写' : addr],
+          ['方式', '扫码签到'],
+        ],
+        message: msg,
+        primaryLabel: '查看签到记录',
+        secondaryLabel: '好的',
+      );
+      if (!mounted) return;
+      setState(() => _busy = false);
+      if (goRecords) {
+        Navigator.of(context).pushReplacement(MaterialPageRoute(
+            builder: (_) => SignResultPage(activityId: widget.activityId)));
+      }
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
       _toast(e.toString().replaceFirst('Exception: ', ''));
     }
+  }
+
+  static String _fmtNow() {
+    final d = DateTime.now();
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${d.year}-${two(d.month)}-${two(d.day)} '
+        '${two(d.hour)}:${two(d.minute)}:${two(d.second)}';
   }
 
   /// xyhui://activity/{id}/{timestamp}
