@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'lib_api.dart';
 import 'ui_post_detail.dart';
+import 'lib_appearance.dart';
 
 /// Other user profile — official: apis/other/index + follow + posts/tribes/activities.
 class UserProfilePage extends StatefulWidget {
@@ -204,11 +205,11 @@ class _UserProfilePageState extends State<UserProfilePage> {
                           style: OutlinedButton.styleFrom(
                               foregroundColor: _following
                                   ? Colors.grey
-                                  : const Color(0xFF2F6BFF),
+                                  : kPrimary,
                               side: BorderSide(
                                   color: _following
                                       ? Colors.grey.shade400
-                                      : const Color(0xFF2F6BFF))),
+                                      : kPrimary)),
                           child: Text(_following
                               ? '已关注'
                               : (_followBack ? '回关' : '关注'),
@@ -228,7 +229,7 @@ class _UserProfilePageState extends State<UserProfilePage> {
                               style: TextStyle(
                                   fontSize: 13,
                                   color: _tab == 0
-                                      ? const Color(0xFF2F6BFF)
+                                      ? kPrimary
                                       : Colors.grey,
                                   fontWeight: _tab == 0
                                       ? FontWeight.bold
@@ -243,7 +244,7 @@ class _UserProfilePageState extends State<UserProfilePage> {
                               style: TextStyle(
                                   fontSize: 13,
                                   color: _tab == 1
-                                      ? const Color(0xFF2F6BFF)
+                                      ? kPrimary
                                       : Colors.grey,
                                   fontWeight: _tab == 1
                                       ? FontWeight.bold
@@ -258,7 +259,7 @@ class _UserProfilePageState extends State<UserProfilePage> {
                               style: TextStyle(
                                   fontSize: 13,
                                   color: _tab == 2
-                                      ? const Color(0xFF2F6BFF)
+                                      ? kPrimary
                                       : Colors.grey,
                                   fontWeight: _tab == 2
                                       ? FontWeight.bold

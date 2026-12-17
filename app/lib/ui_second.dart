@@ -14,6 +14,7 @@ import 'ui_news.dart';
 import 'ui_apply.dart';
 import 'ui_survey.dart';
 import 'ui_nation_event.dart';
+import 'lib_appearance.dart';
 
 /// 第二课堂 home: search + scan, quick-entry row, filter chips, paginated feed.
 class SecondClassPage extends StatefulWidget {
@@ -325,15 +326,19 @@ class _SecondClassPageState extends State<SecondClassPage> {
     return GestureDetector(
       onTap: tap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        height: 32,
+        alignment: Alignment.center,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
-            color: on ? const Color(0xFF2F6BFF) : Colors.white,
+            color: on ? kPrimary : kSurface,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-                color: on ? const Color(0xFF2F6BFF) : Colors.grey.shade300)),
+                color: on ? kPrimary : Colors.grey.shade300)),
         child: Text(label,
+            textAlign: TextAlign.center,
             style: TextStyle(
-                fontSize: 12, color: on ? Colors.white : Colors.black87)),
+                fontSize: 12, height: 1.1,
+                color: on ? Colors.white : Colors.black87)),
       ),
     );
   }
@@ -395,7 +400,7 @@ class _SecondClassPageState extends State<SecondClassPage> {
                       onPressed: () => _load(true)),
                   isDense: true,
                   filled: true,
-                  fillColor: Colors.white,
+                  fillColor: kSurface,
                   contentPadding: EdgeInsets.zero,
                   border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(18),
@@ -432,12 +437,20 @@ class _SecondClassPageState extends State<SecondClassPage> {
               ]),
             ),
           ),
-        // quick entry row
+        // quick entry row —— 条目少时整行居中；条目多（不同学校数量不一样）
+        // 时横向滚动。以前固定从左边开始排，只有 4 个时右边空一大块很难看。
         SizedBox(
           height: 84,
-          child: ListView.separated(
+          child: LayoutBuilder(builder: (ctx, cons) {
+            const itemW = 76.0, gap = 8.0;
+            final n = _live.length;
+            final total = n * itemW + (n > 1 ? (n - 1) * gap : 0);
+            final pad = total + 24 <= cons.maxWidth
+                ? (cons.maxWidth - total) / 2
+                : 12.0;
+            return ListView.separated(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: EdgeInsets.symmetric(horizontal: pad),
             itemCount: _live.length,
             separatorBuilder: (c, i) => const SizedBox(width: 8),
             itemBuilder: (c, i) {
@@ -476,7 +489,7 @@ class _SecondClassPageState extends State<SecondClassPage> {
                 child: Container(
                   width: 76,
                   decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: kSurface,
                       borderRadius: BorderRadius.circular(12)),
                   child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -491,9 +504,9 @@ class _SecondClassPageState extends State<SecondClassPage> {
                                         fit: BoxFit.cover,
                                         errorBuilder: (_, __, ___) =>
                                             Icon(e[1] as IconData, size: 26,
-                                                color: const Color(0xFF2F6BFF))))
+                                                color: kPrimary)))
                                 : Icon(e[1] as IconData, size: 26,
-                                    color: const Color(0xFF2F6BFF))),
+                                    color: kPrimary)),
                         const SizedBox(height: 6),
                         Text(e[0].toString(),
                             style: const TextStyle(fontSize: 11)),
@@ -501,23 +514,36 @@ class _SecondClassPageState extends State<SecondClassPage> {
                 ),
               );
             },
-          ),
+          );
+          }),
         ),
-        // filter chip row
+        // filter chip row —— 外层高度 38 而 chip 内边距是 6+6，ListView 会把
+        // 子项拉满高度，文字默认贴顶。这里把每个 chip 都包进 Center，
+        // 并去掉多余的手工间距（改由 separator 控制），垂直方向就居中了。
         SizedBox(
-          height: 38,
-          child: ListView(
+          height: 40,
+          child: ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 12),
-            children: [
-              _chip('筛选' + (_selCount() > 0 ? '(' + _selCount().toString() + ')' : ''), false, _openFilter),
-              const SizedBox(width: 8),
-              for (final n in _tree)
-                Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: _chip((n['name'] ?? '').toString(),
-                        _sel.containsKey(n['key'] as String), _openFilter)),
-            ],
+            itemCount: 1 + _tree.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 8),
+            itemBuilder: (c, i) {
+              final Widget chip;
+              if (i == 0) {
+                chip = _chip(
+                    '筛选' +
+                        (_selCount() > 0
+                            ? '(' + _selCount().toString() + ')'
+                            : ''),
+                    false,
+                    _openFilter);
+              } else {
+                final n = _tree[i - 1];
+                chip = _chip((n['name'] ?? '').toString(),
+                    _sel.containsKey(n['key'] as String), _openFilter);
+              }
+              return Center(child: chip);
+            },
           ),
         ),
         const Divider(height: 1),
@@ -576,8 +602,8 @@ class _SecondClassPageState extends State<SecondClassPage> {
       child: Container(
         width: 38,
         height: 38,
-        decoration: const BoxDecoration(
-            color: Colors.white, shape: BoxShape.circle),
+        decoration: BoxDecoration(
+            color: kSurface, shape: BoxShape.circle),
         child: Icon(icon, size: 20),
       ),
     );
@@ -660,10 +686,10 @@ class _FilterSheetState extends State<_FilterSheet> {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
         margin: const EdgeInsets.only(right: 8, bottom: 8),
         decoration: BoxDecoration(
-            color: on ? const Color(0xFF2F6BFF) : Colors.white,
+            color: on ? kPrimary : Colors.white,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-                color: on ? const Color(0xFF2F6BFF) : Colors.grey.shade300)),
+                color: on ? kPrimary : Colors.grey.shade300)),
         child: Text(label,
             style: TextStyle(
                 fontSize: 13, color: on ? Colors.white : Colors.black87)),

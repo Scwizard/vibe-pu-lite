@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'lib_api.dart';
 import 'ui_tribe_pages.dart';
+import 'lib_appearance.dart';
 
 /// 二课部落 detail (official TribeDetailAct).
 /// Header + 动态(news) + 相册(gallery) + 成员(memberList) + 加入/退出.
@@ -496,7 +497,7 @@ class _TribeDetailPageState extends State<TribeDetailPage> {
     return SafeArea(
         child: Container(
             padding: const EdgeInsets.fromLTRB(6, 6, 14, 6),
-            decoration: const BoxDecoration(color: Colors.white, border: Border(top: BorderSide(color: Colors.grey, width: 0.5))),
+            decoration: BoxDecoration(color: kSurface, border: Border(top: BorderSide(color: Colors.grey, width: 0.5))),
             child: Row(children: [
               IconButton(
                   tooltip: '部门',

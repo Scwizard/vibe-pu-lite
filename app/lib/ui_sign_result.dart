@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'lib_api.dart';
+import 'lib_appearance.dart';
 
 /// 签到记录 — 官方 ActivitySignResultAct
 /// 接口：POST apis/activity/sign/result {activityId}
@@ -90,7 +91,7 @@ class _SignResultPageState extends State<SignResultPage> {
                         time: (_m['signOutTime'] ?? '').toString(),
                         addr: (_m['signOutAddress'] ?? '').toString(),
                         remark: (_m['signOutRemark'] ?? '').toString(),
-                        color: const Color(0xFF2F6BFF),
+                        color: kPrimary,
                       ),
                       const SizedBox(height: 10),
                       ..._midway(),
@@ -119,7 +120,7 @@ class _SignResultPageState extends State<SignResultPage> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-          color: Colors.white,
+          color: kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: Colors.grey.shade200)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -178,7 +179,7 @@ class _SignResultPageState extends State<SignResultPage> {
       Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-            color: Colors.white,
+            color: kSurface,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: Colors.grey.shade200)),
         child: Column(
@@ -218,21 +219,21 @@ class _SignResultPageState extends State<SignResultPage> {
       Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-            color: Colors.white,
+            color: kSurface,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: Colors.grey.shade200)),
         child: Row(children: [
-          const Icon(Icons.qr_code_scanner,
-              size: 18, color: Color(0xFF2F6BFF)),
+          Icon(Icons.qr_code_scanner,
+              size: 18, color: kPrimary),
           const SizedBox(width: 8),
           const Text('多次签到',
               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
           const Spacer(),
           Text('$ok / $all',
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF2F6BFF))),
+                  color: kPrimary)),
         ]),
       ),
       const SizedBox(height: 10),

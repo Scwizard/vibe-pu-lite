@@ -1,7 +1,9 @@
 package com.pulite.pu_lite
 
+import android.content.ComponentName
 import android.content.ContentValues
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
@@ -76,6 +78,95 @@ class MainActivity : FlutterActivity() {
                     result.notImplemented()
                 }
             }
+        // 图标 / 名称切换：启用 manifest 里预置的 activity-alias 之一
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "pulite/launcher")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "setStyle") {
+                    val icon = call.argument<Int>("icon") ?: 0
+                    val name = call.argument<Int>("name") ?: 0
+                    try {
+                        result.success(applyLauncherStyle(icon, name))
+                    } catch (e: Exception) {
+                        result.error("style", e.message, null)
+                    }
+                } else if (call.method == "pinShortcut") {
+                    // 自定义显示名称：用 pinned shortcut 在桌面放一个带自定义名字的入口
+                    val custom = (call.argument<String>("name") ?: "").trim()
+                    val iconStyle = call.argument<Int>("icon") ?: 0
+                    try {
+                        result.success(pinNamedShortcut(custom, iconStyle))
+                    } catch (e: Exception) {
+                        result.error("shortcut", e.message, null)
+                    }
+                } else if (call.method == "restart") {
+                    try {
+                        val launch = packageManager.getLaunchIntentForPackage(packageName)
+                        if (launch != null) {
+                            launch.addFlags(
+                                Intent.FLAG_ACTIVITY_NEW_TASK or
+                                    Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                            startActivity(launch)
+                        }
+                        finishAffinity()
+                        android.os.Process.killProcess(android.os.Process.myPid())
+                        result.success(true)
+                    } catch (e: Exception) {
+                        result.error("restart", e.message, null)
+                    }
+                } else {
+                    result.notImplemented()
+                }
+            }
+    }
+
+    /** 自定义名称：请求桌面固定一个带自定义短标签的快捷方式。 */
+    private fun pinNamedShortcut(name: String, iconStyle: Int): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
+        if (name.isEmpty()) return false
+        val sm = getSystemService(android.content.pm.ShortcutManager::class.java)
+            ?: return false
+        if (!sm.isRequestPinShortcutSupported) return false
+        val icons = intArrayOf(
+            R.mipmap.ic_launcher, R.mipmap.ic_launcher_green,
+            R.mipmap.ic_launcher_purple, R.mipmap.ic_launcher_orange,
+            R.mipmap.ic_launcher_pink, R.mipmap.ic_launcher_teal)
+        val iconRes = icons[iconStyle.coerceIn(0, icons.size - 1)]
+        val launch = packageManager.getLaunchIntentForPackage(packageName)
+            ?: return false
+        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        val info = android.content.pm.ShortcutInfo.Builder(this, "custom_" + name.hashCode())
+            .setShortLabel(name)
+            .setLongLabel(name)
+            .setIcon(android.graphics.drawable.Icon.createWithResource(this, iconRes))
+            .setIntent(launch)
+            .build()
+        return sm.requestPinShortcut(info, null)
+    }
+
+    /** 只保留一个桌面入口：默认样式用 MainActivity，其余用 .Style_x_y 别名。 */
+    private fun applyLauncherStyle(icon: Int, name: Int): Boolean {
+        val pm = packageManager
+        val pkg = packageName
+        val default = ComponentName(pkg, pkg + ".MainActivity")
+        val isDefault = icon == 0 && name == 0
+        pm.setComponentEnabledSetting(
+            default,
+            if (isDefault) PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+            else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+            PackageManager.DONT_KILL_APP)
+        for (i in 0 until 6) {
+            for (j in 0 until 4) {
+                if (i == 0 && j == 0) continue
+                val cn = ComponentName(pkg, pkg + ".Style_" + i + "_" + j)
+                val selected = i == icon && j == name
+                pm.setComponentEnabledSetting(
+                    cn,
+                    if (selected) PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                    else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                    PackageManager.DONT_KILL_APP)
+            }
+        }
+        return true
     }
 
     /** Download [url] into the Pictures/PuLite album.

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'lib_api.dart';
 import 'ui_calendar.dart';
@@ -15,6 +16,7 @@ import 'ui_qr.dart';
 import 'ui_settings.dart';
 import 'ui_tribe.dart';
 import 'ui_tribe_mine.dart';
+import 'lib_appearance.dart';
 
 class MinePage extends StatefulWidget {
   const MinePage({super.key});
@@ -107,7 +109,7 @@ class _MinePageState extends State<MinePage> {
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
       decoration: BoxDecoration(
-          color: Colors.white,
+          color: kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: const Color(0xFFE4E7EC))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -160,11 +162,11 @@ class _MinePageState extends State<MinePage> {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(fontSize: 12.5)),
                   ),
-                  const Text('签到',
+                  Text('签到',
                       style: TextStyle(
-                          fontSize: 12, color: Color(0xFF2F6BFF))),
-                  const Icon(Icons.chevron_right,
-                      size: 14, color: Color(0xFF2F6BFF)),
+                          fontSize: 12, color: kPrimary)),
+                  Icon(Icons.chevron_right,
+                      size: 14, color: kPrimary),
                 ]),
               ),
             ),
@@ -208,12 +210,12 @@ class _MinePageState extends State<MinePage> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 14),
           decoration: BoxDecoration(
-              color: Colors.white,
+              color: kSurface,
               borderRadius: BorderRadius.circular(12)),
           child: Column(children: [
             Text(value.toString(),
-                style: const TextStyle(
-                    fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFF2F6BFF))),
+                style: TextStyle(
+                    fontSize: 22, fontWeight: FontWeight.bold, color: kPrimary)),
             const SizedBox(height: 4),
             Text(label, style: const TextStyle(fontSize: 12, color: Colors.grey)),
           ]),
@@ -238,19 +240,33 @@ class _MinePageState extends State<MinePage> {
   Widget build(BuildContext context) {
     final name = Api.s.realname.isEmpty ? Api.s.userName : Api.s.realname;
     final topPad = MediaQuery.of(context).padding.top;
-    return Scaffold(
+    // 状态栏区域也要被主题色头部填满：AnnotatedRegion 让状态栏图标变白，
+    // ListView 去掉自动的 MediaQuery 顶部 padding（否则头部从状态栏下面才开始）。
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+      ),
+      child: Scaffold(
       body: RefreshIndicator(
         onRefresh: _load,
         child: ListView(
+          padding: EdgeInsets.zero,
           children: [
             if (_loading) const LinearProgressIndicator(minHeight: 2),
             // header
             Container(
               width: double.infinity,
               padding: EdgeInsets.fromLTRB(20, 28 + topPad, 20, 18),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                   gradient: LinearGradient(
-                      colors: [Color(0xFF2F6BFF), Color(0xFF5B8DFF)],
+                      // 两段都用不透明色：之前往.kPrimary 里混了透明度，
+                      // 壁纸会从渐变里透出来，看起来像「主题色没填满」
+                      colors: [
+                        kPrimary,
+                        Color.lerp(kPrimary, Colors.black, 0.18)!
+                      ],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight)),
               child: Row(children: [
@@ -323,7 +339,7 @@ class _MinePageState extends State<MinePage> {
               margin: const EdgeInsets.symmetric(horizontal: 16),
               padding: const EdgeInsets.symmetric(vertical: 6),
               decoration: BoxDecoration(
-                  color: Colors.white, borderRadius: BorderRadius.circular(12)),
+                  color: kSurface, borderRadius: BorderRadius.circular(12)),
               child: Column(children: [
                 _infoRow('实践学时', (Api.pcValue(_info, 'credit'))),
                 const Divider(height: 1, indent: 20, endIndent: 20),
@@ -340,11 +356,14 @@ class _MinePageState extends State<MinePage> {
               margin: const EdgeInsets.symmetric(horizontal: 16),
               padding: const EdgeInsets.symmetric(vertical: 8),
               decoration: BoxDecoration(
-                  color: Colors.white, borderRadius: BorderRadius.circular(12)),
+                  color: kSurface, borderRadius: BorderRadius.circular(12)),
               child: GridView.count(
                 crossAxisCount: 4,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
+                // GridView 不写 padding 时会自动套用 MediaQuery 的顶部内边距，
+                // 它嵌在页面中间，会凭空多出一截空白（上面空了些）——显式归零
+                padding: EdgeInsets.zero,
                 childAspectRatio: 0.95,
                 children: [
                   _service(Icons.event_note_outlined, '我的活动', () async {
@@ -401,6 +420,7 @@ class _MinePageState extends State<MinePage> {
           ],
         ),
       ),
+    ),
     );
   }
 
@@ -409,7 +429,7 @@ class _MinePageState extends State<MinePage> {
       borderRadius: BorderRadius.circular(10),
       onTap: onTap,
       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Icon(icon, size: 24, color: const Color(0xFF2F6BFF)),
+        Icon(icon, size: 24, color: kPrimary),
         const SizedBox(height: 6),
         Text(label,
             style: const TextStyle(fontSize: 11.5, color: Colors.black87)),

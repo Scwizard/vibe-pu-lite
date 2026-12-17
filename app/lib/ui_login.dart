@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'lib_api.dart';
+import 'lib_appearance.dart';
 import 'ui_home.dart';
 
 class LoginFlow extends StatefulWidget {
@@ -214,7 +215,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('PU-Lite'), centerTitle: true),
+      appBar: AppBar(title: Text(Appearance.instance.appName), centerTitle: true),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
@@ -230,8 +231,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         width: 84, height: 84, fit: BoxFit.cover),
                   ),
                   const SizedBox(height: 10),
-                  const Text('PU-Lite',
-                      style: TextStyle(
+                  Text(Appearance.instance.appName,
+                      style: const TextStyle(
                           fontSize: 20, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 2),
                   Text('轻量 · 无广告 · 第二课堂',

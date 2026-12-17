@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'lib_api.dart';
+import 'lib_appearance.dart';
 
 /// 个人资料编辑 (official: POST apis/user/modify)
 class ProfileEditPage extends StatefulWidget {
@@ -115,7 +116,7 @@ class _ProfileEditPageState extends State<ProfileEditPage> {
                 hintText: hint,
                 isDense: true,
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: kSurface,
                 contentPadding: const EdgeInsets.symmetric(
                     horizontal: 14, vertical: 12),
                 border: OutlineInputBorder(

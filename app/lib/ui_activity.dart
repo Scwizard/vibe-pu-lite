@@ -7,8 +7,11 @@ import 'ui_activity_member.dart';
 import 'ui_activity_notice.dart';
 import 'ui_evaluate.dart';
 import 'ui_profile_user.dart';
+import 'ui_scan.dart';
 import 'ui_sign.dart';
+import 'ui_sign_qr.dart';
 import 'ui_sign_result.dart';
+import 'lib_appearance.dart';
 
 /// Activity detail — official fields + member list with roles + join button.
 class ActivityDetailPage extends StatefulWidget {
@@ -26,6 +29,8 @@ class _ActivityDetailPageState extends State<ActivityDetailPage>
   int _memberPage = 0;
   bool _memberMore = false;
   bool _memberLoading = false;
+  /// 我是不是这个活动的签到员 / 负责人（管理员）——只有他们能扫码给别人签到
+  bool _isStaff = false;
   bool _loading = true;
   bool _joining = false;
   String? _err;
@@ -84,6 +89,40 @@ class _ActivityDetailPageState extends State<ActivityDetailPage>
       }
     } catch (_) {}
     _loadMembers();
+    _checkStaffRole();
+  }
+
+  /// 判断当前账号对这个活动有没有「签到员 / 负责人」权限。
+  ///  1. 活动详情里的 iscreator（发起人）
+  ///  2. apis/activity/canSignList 里包含本活动（签到员）
+  ///  3. 兜底：成员列表里自己的 level 是 管理员 / 签到员 / 负责人
+  Future<void> _checkStaffRole() async {
+    var staff = false;
+    final ic = (_info['iscreator'] ?? '').toString();
+    if (ic == '1' || ic.toLowerCase() == 'true') staff = true;
+    if (!staff) {
+      try {
+        final l = await Api.canSignList();
+        staff = l.any((e) =>
+            (e['id'] ?? e['activityId'] ?? '').toString() ==
+            widget.id.toString());
+      } catch (_) {}
+    }
+    if (!staff && Api.s.uid.isNotEmpty) {
+      try {
+        for (var p = 1; p <= 2 && !staff; p++) {
+          final r = await Api.activityMembers(widget.id, page: p, limit: 50);
+          for (final m in (r['list'] as List)) {
+            if ((m['uid'] ?? '').toString() != Api.s.uid) continue;
+            final lv = (m['level'] ?? '').toString();
+            if (lv.contains('管理员') || lv.contains('签到员') || lv.contains('负责人')) {
+              staff = true;
+            }
+          }
+        }
+      } catch (_) {}
+    }
+    if (mounted && _isStaff != staff) setState(() => _isStaff = staff);
   }
 
   static DateTime? _parseTime(String s) {
@@ -326,12 +365,20 @@ class _ActivityDetailPageState extends State<ActivityDetailPage>
       case 'signIn':
       case 'signOut':
         if (!mounted) return;
-        await Navigator.of(context).push(MaterialPageRoute(
-            builder: (_) => ActivitySignPage(
-                activityId: widget.id,
-                activityName:
-                    ((_info['baseInfo'] as Map?)?['name'] ?? '').toString(),
-                signOut: event == 'signOut')));
+        if (_isStaff) {
+          // 签到员 / 负责人：扫码给别人签到（官方 ScanActivity 签到员模式）
+          await Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const ScanPage()));
+        } else {
+          // 普通参与者：弹出自己的签到码，让签到员扫我
+          await showMySignQr(
+            context,
+            activityName:
+                ((_info['baseInfo'] as Map?)?['name'] ?? '').toString(),
+            activityId: widget.id,
+            signOut: event == 'signOut',
+          );
+        }
         if (mounted) _load();
         break;
       case 'evaluate':
@@ -672,7 +719,9 @@ class _ActivityDetailPageState extends State<ActivityDetailPage>
               : SafeArea(
                   child: Column(children: [
                     Expanded(
-                      child: ListView(padding: const EdgeInsets.all(12), children: [
+                      child: ListView(
+                          padding: const EdgeInsets.fromLTRB(12, 12, 12, 20),
+                          children: [
                         // header
                         Card(
                             elevation: 1,
@@ -755,17 +804,17 @@ class _ActivityDetailPageState extends State<ActivityDetailPage>
                               child: Padding(
                                   padding: const EdgeInsets.all(12),
                                   child: Row(children: [
-                                    const Icon(Icons.timer_outlined,
-                                        color: Color(0xFF2F6BFF)),
+                                    Icon(Icons.timer_outlined,
+                                        color: kPrimary),
                                     const SizedBox(width: 8),
                                     const Text('距离活动结束',
                                         style: TextStyle(fontSize: 13)),
                                     const Spacer(),
                                     Text(_countdown(end),
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             fontSize: 15,
                                             fontWeight: FontWeight.bold,
-                                            color: Color(0xFF2F6BFF))),
+                                            color: kPrimary)),
                                   ]))),
                         const SizedBox(height: 10),
                         // info
@@ -824,11 +873,25 @@ class _ActivityDetailPageState extends State<ActivityDetailPage>
                                         builder: (_) => ActivityNoticePage(
                                             activityId: widget.id)));
                                   }),
-                                  _quick(Icons.how_to_reg_outlined, '签到',
-                                      () {
-                                    Navigator.of(context).push(MaterialPageRoute(
-                                        builder: (_) => ActivitySignPage(
-                                            activityId: widget.id)));
+                                  // 签到入口按角色分：
+                                  //  签到员/负责人 → 扫码给别人签到
+                                  //  其他人 → 弹自己的签到码（让签到员扫我）
+                                  _quick(
+                                      Icons.how_to_reg_outlined,
+                                      _isStaff ? '扫码签到' : '签到', () {
+                                    if (_isStaff) {
+                                      Navigator.of(context).push(
+                                          MaterialPageRoute(
+                                              builder: (_) =>
+                                                  const ScanPage()));
+                                    } else {
+                                      showMySignQr(
+                                        context,
+                                        activityName: (base['name'] ?? '')
+                                            .toString(),
+                                        activityId: widget.id,
+                                      );
+                                    }
                                   }),
                                   _quick(Icons.fact_check_outlined, '签到记录',
                                       () {
@@ -953,25 +1016,49 @@ class _ActivityDetailPageState extends State<ActivityDetailPage>
                         const SizedBox(height: 8),
                       ]),
                     ),
-                    if (canEvaluate)
-                      Container(
-                          margin: const EdgeInsets.fromLTRB(14, 0, 14, 8),
-                          height: 48,
-                          child: ElevatedButton.icon(
-                              onPressed: _openEvaluate,
-                              icon: const Icon(Icons.rate_review),
-                              label: const Text('去评价（待评价）',
-                                  style: TextStyle(fontSize: 15)))),
-                    // 底栏：左收藏（服务端 buttonInfo[0]），右主操作
-                    if (collectBtn != null)
-                      Row(children: [
-                        _collectBtn(collectBtn),
-                        Expanded(child: bottomBtn),
-                      ])
-                    else
-                      bottomBtn,
+                    // 底部操作栏改为 bottomNavigationBar（见下），列表不再被截断
                   ]),
                 ),
+      // 底栏：独立的一层，带分隔线 + 不透明底，不会和上面的详情卡片糊在一起
+      bottomNavigationBar: _loading || _err != null
+          ? null
+          : Container(
+              decoration: BoxDecoration(
+                color: kSurface,
+                border: Border(
+                    top: BorderSide(color: Colors.grey.shade300, width: 0.5)),
+                boxShadow: [
+                  BoxShadow(
+                      color: Colors.black.withOpacity(0.06),
+                      blurRadius: 10,
+                      offset: const Offset(0, -2)),
+                ],
+              ),
+              child: SafeArea(
+                top: false,
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  if (canEvaluate)
+                    Padding(
+                        padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
+                        child: SizedBox(
+                            height: 46,
+                            width: double.infinity,
+                            child: ElevatedButton.icon(
+                                onPressed: _openEvaluate,
+                                icon: const Icon(Icons.rate_review),
+                                label: const Text('去评价（待评价）',
+                                    style: TextStyle(fontSize: 15))))),
+                  // 左收藏（服务端 buttonInfo[0]），右主操作
+                  if (collectBtn != null)
+                    Row(children: [
+                      _collectBtn(collectBtn),
+                      Expanded(child: bottomBtn),
+                    ])
+                  else
+                    bottomBtn,
+                ]),
+              ),
+            ),
     );
   }
 
@@ -989,7 +1076,7 @@ class _ActivityDetailPageState extends State<ActivityDetailPage>
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: Column(children: [
-            Icon(icon, size: 22, color: const Color(0xFF2F6BFF)),
+            Icon(icon, size: 22, color: kPrimary),
             const SizedBox(height: 4),
             Text(label,
                 style: const TextStyle(fontSize: 12, color: Colors.black87)),

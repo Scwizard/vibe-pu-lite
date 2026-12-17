@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'lib_api.dart';
 import 'ui_tribe.dart';
 import 'ui_tribe_detail.dart';
+import 'lib_appearance.dart';
 
 /// 我的部落 — 官方 MyLutTribeAct
 /// 接口：POST apis/tribe/myList {type:int,page,limit}
@@ -213,8 +214,8 @@ class _MyTribeTabState extends State<_MyTribeTab>
                   Text(
                       [if (members.isNotEmpty) '$members 人',
                        if (active.isNotEmpty) '活力 $active'].join('  ·  '),
-                      style: const TextStyle(
-                          fontSize: 11, color: Color(0xFF2F6BFF))),
+                      style: TextStyle(
+                          fontSize: 11, color: kPrimary)),
                 ],
               ]),
             ),

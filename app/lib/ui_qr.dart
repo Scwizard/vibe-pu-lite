@@ -7,6 +7,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'lib_api.dart';
 import 'lib_des.dart';
 import 'lib_web.dart';
+import 'lib_appearance.dart';
 
 class QrPage extends StatefulWidget {
   const QrPage({super.key});
@@ -115,7 +116,7 @@ class _QrPageState extends State<QrPage> {
               Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: kSurface,
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(

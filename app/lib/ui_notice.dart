@@ -4,6 +4,7 @@ import 'lib_api.dart';
 import 'lib_msg_read.dart';
 import 'lib_web.dart';
 import 'ui_message.dart' show SchoolMsgDetailPage;
+import 'lib_appearance.dart';
 
 /// 未读 = 服务端说未读 且 本地没标记过。
 /// 服务端只有 isRead 字段、没有标记接口，两者叠加才与真实阅读状态一致。
@@ -208,12 +209,12 @@ class _NoticePageState extends State<NoticePage> {
       child: Row(children: [
         Icon(_unread > 0 ? Icons.mark_email_unread : Icons.drafts_outlined,
             size: 15,
-            color: _unread > 0 ? const Color(0xFF2F6BFF) : Colors.grey),
+            color: _unread > 0 ? kPrimary : Colors.grey),
         const SizedBox(width: 6),
         Text(_unread > 0 ? '$_unread 条未读' : '全部已读',
             style: TextStyle(
                 fontSize: 12,
-                color: _unread > 0 ? const Color(0xFF2F6BFF) : Colors.grey)),
+                color: _unread > 0 ? kPrimary : Colors.grey)),
         const Spacer(),
         Text('共 ${_items.length} 条',
             style: const TextStyle(fontSize: 12, color: Colors.grey)),
@@ -311,7 +312,7 @@ class _NoticePageState extends State<NoticePage> {
     if (code.contains('activity_pass') ||
         code.contains('activity_set_level') ||
         code.contains('activity_join')) {
-      return (Icons.verified_outlined, const Color(0xFF2F6BFF));
+      return (Icons.verified_outlined, kPrimary);
     }
     if (code.startsWith('school_')) {
       return (Icons.campaign_outlined, Colors.teal);

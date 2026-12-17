@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'lib_api.dart';
 import 'ui_profile_user.dart';
+import 'lib_appearance.dart';
 
 /// 活动成员 — 官方 ActivityMemberAct / AllPlayerAct
 /// 接口：POST apis/activity/member {activityId,page,limit}
@@ -93,7 +94,7 @@ class _ActivityMemberPageState extends State<ActivityMemberPage> {
                 hintStyle: const TextStyle(fontSize: 13),
                 prefixIcon: const Icon(Icons.search, size: 18),
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: kSurface,
                 contentPadding: const EdgeInsets.symmetric(vertical: 8),
                 border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(20),
@@ -211,14 +212,14 @@ class _ActivityMemberPageState extends State<ActivityMemberPage> {
             decoration: BoxDecoration(
                 color: level.contains('管理')
                     ? const Color(0xFFFF8A00).withOpacity(0.14)
-                    : const Color(0xFF2F6BFF).withOpacity(0.12),
+                    : kPrimary.withOpacity(0.12),
                 borderRadius: BorderRadius.circular(4)),
             child: Text(level,
                 style: TextStyle(
                     fontSize: 9.5,
                     color: level.contains('管理')
                         ? const Color(0xFFFF8A00)
-                        : const Color(0xFF2F6BFF))),
+                        : kPrimary)),
           ),
         ],
       ]),

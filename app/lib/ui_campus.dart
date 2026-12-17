@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'lib_api.dart';
 import 'ui_post_detail.dart';
 import 'ui_post_new.dart';
+import 'lib_appearance.dart';
 
 /// Campus life — 同校 / 全国 tabs, infinite scroll, FAB to publish.
 class CampusLifePage extends StatefulWidget {
@@ -180,8 +181,8 @@ class _CampusLifePageState extends State<CampusLifePage> {
                         Padding(
                             padding: const EdgeInsets.only(top: 8),
                             child: Text('#' + themeName,
-                                style: const TextStyle(
-                                    fontSize: 12, color: Color(0xFF2F6BFF)))),
+                                style: TextStyle(
+                                    fontSize: 12, color: kPrimary))),
                       if (imgsL.isNotEmpty) ...[
                         const SizedBox(height: 10),
                         GridView.count(
@@ -255,7 +256,7 @@ class _CampusLifePageState extends State<CampusLifePage> {
                                               ? FontWeight.bold
                                               : FontWeight.normal,
                                           color: _tab == i
-                                              ? const Color(0xFF2F6BFF)
+                                              ? kPrimary
                                               : Colors.grey))))),
                     ]]),
                   )),

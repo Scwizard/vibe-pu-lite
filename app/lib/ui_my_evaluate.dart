@@ -4,6 +4,7 @@ import 'lib_api.dart';
 import 'ui_activity.dart';
 import 'ui_activity_card.dart';
 import 'ui_evaluate.dart';
+import 'lib_appearance.dart';
 
 /// 我的评价 — 官方 MyEvaluateAct：
 ///   「待评价」= apis/todo/evaluate（TodoActivityFrag, code=event3）
@@ -295,11 +296,11 @@ class _DoneEvaluateTabState extends State<_DoneEvaluateTab>
                     if (canEdit) ...[
                       InkWell(
                           onTap: () => _edit(a),
-                          child: const Padding(
+                          child: Padding(
                             padding: EdgeInsets.symmetric(horizontal: 6),
                             child: Text('编辑',
                                 style: TextStyle(
-                                    fontSize: 12, color: Color(0xFF2F6BFF))),
+                                    fontSize: 12, color: kPrimary)),
                           )),
                       InkWell(
                           onTap: () => _delete(a),

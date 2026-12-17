@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'lib_api.dart';
 import 'lib_web.dart';
+import 'lib_appearance.dart';
 
 /// 消息中心 — 对应官方 MessageAct：
 ///   校内通知 (SchoolMsgAct: 学校发文/学校通知/院系通知/其他)
@@ -46,7 +47,7 @@ class _MessageHubPageState extends State<MessageHubPage> {
             if (_loading) const LinearProgressIndicator(minHeight: 2),
             _entry(
               icon: Icons.campaign_outlined,
-              color: const Color(0xFF2F6BFF),
+              color: kPrimary,
               title: '校内通知',
               subtitle: '学校发文 · 学校通知 · 院系通知',
               badge: (_allUnread - _sysUnread) > 0 ? _allUnread - _sysUnread : 0,
@@ -299,12 +300,12 @@ class _SchoolMsgTabState extends State<_SchoolMsgTab>
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6, vertical: 1),
                         decoration: BoxDecoration(
-                            color: const Color(0xFF2F6BFF)
+                            color: kPrimary
                                 .withOpacity(0.10),
                             borderRadius: BorderRadius.circular(4)),
                         child: Text(typeText,
-                            style: const TextStyle(
-                                fontSize: 10, color: Color(0xFF2F6BFF))),
+                            style: TextStyle(
+                                fontSize: 10, color: kPrimary)),
                       ),
                       const SizedBox(width: 8),
                     ],

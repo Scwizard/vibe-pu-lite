@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'lib_api.dart';
 import 'lib_web.dart';
 import 'ui_profile_user.dart';
+import 'lib_appearance.dart';
 
 /// Post detail — full page (no scrim): content, images, like, comments.
 class PostDetailPage extends StatefulWidget {
@@ -276,13 +277,13 @@ class _PostDetailPageState extends State<PostDetailPage> {
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 10, vertical: 4),
                                     decoration: BoxDecoration(
-                                        color: const Color(0xFF2F6BFF)
+                                        color: kPrimary
                                             .withOpacity(0.08),
                                         borderRadius: BorderRadius.circular(10)),
                                     child: Text('#' + themeName,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             fontSize: 12,
-                                            color: Color(0xFF2F6BFF))))),
+                                            color: kPrimary)))),
                           for (var ii = 0; ii < imgsPair.length; ii++)
                             Padding(
                                 padding: const EdgeInsets.only(top: 10),

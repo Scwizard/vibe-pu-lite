@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'lib_api.dart';
 import 'ui_profile_user.dart';
+import 'lib_appearance.dart';
 
 /// 部落成员 level（int）→ 文案，对应官方 TribeMemberEntity.getLevelText()
 String _levelText(dynamic raw) {
@@ -54,11 +55,11 @@ Widget _memberRow(Map<String, dynamic> m,
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
           decoration: BoxDecoration(
-              color: const Color(0xFF2F6BFF).withOpacity(0.12),
+              color: kPrimary.withOpacity(0.12),
               borderRadius: BorderRadius.circular(4)),
           child: Text(level,
-              style: const TextStyle(
-                  fontSize: 9.5, color: Color(0xFF2F6BFF))),
+              style: TextStyle(
+                  fontSize: 9.5, color: kPrimary)),
         ),
       ],
     ]),
@@ -227,7 +228,7 @@ class _TribeMemberPageState extends State<TribeMemberPage> {
                 hintStyle: const TextStyle(fontSize: 13),
                 prefixIcon: const Icon(Icons.search, size: 18),
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: kSurface,
                 contentPadding: const EdgeInsets.symmetric(vertical: 8),
                 border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(20),
@@ -554,7 +555,7 @@ class _TribeNewsPageState extends State<TribeNewsPage> {
                         .toString();
                     return Card(
                       elevation: 0,
-                      color: Colors.white,
+                      color: kSurface,
                       margin: const EdgeInsets.only(bottom: 8),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),

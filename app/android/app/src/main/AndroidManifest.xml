@@ -42,6 +42,307 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+    <!-- ==== 外观：图标 / 名称 预置别名（由设置页切换） ==== -->
+    <activity-alias
+        android:name=".Style_0_1"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="第二课堂"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_0_2"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="二课"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_0_3"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="PU Lite"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_1_0"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="PU-Lite"
+        android:icon="@mipmap/ic_launcher_green"
+        android:roundIcon="@mipmap/ic_launcher_green">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_1_1"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="第二课堂"
+        android:icon="@mipmap/ic_launcher_green"
+        android:roundIcon="@mipmap/ic_launcher_green">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_1_2"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="二课"
+        android:icon="@mipmap/ic_launcher_green"
+        android:roundIcon="@mipmap/ic_launcher_green">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_1_3"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="PU Lite"
+        android:icon="@mipmap/ic_launcher_green"
+        android:roundIcon="@mipmap/ic_launcher_green">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_2_0"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="PU-Lite"
+        android:icon="@mipmap/ic_launcher_purple"
+        android:roundIcon="@mipmap/ic_launcher_purple">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_2_1"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="第二课堂"
+        android:icon="@mipmap/ic_launcher_purple"
+        android:roundIcon="@mipmap/ic_launcher_purple">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_2_2"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="二课"
+        android:icon="@mipmap/ic_launcher_purple"
+        android:roundIcon="@mipmap/ic_launcher_purple">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_2_3"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="PU Lite"
+        android:icon="@mipmap/ic_launcher_purple"
+        android:roundIcon="@mipmap/ic_launcher_purple">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_3_0"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="PU-Lite"
+        android:icon="@mipmap/ic_launcher_orange"
+        android:roundIcon="@mipmap/ic_launcher_orange">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_3_1"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="第二课堂"
+        android:icon="@mipmap/ic_launcher_orange"
+        android:roundIcon="@mipmap/ic_launcher_orange">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_3_2"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="二课"
+        android:icon="@mipmap/ic_launcher_orange"
+        android:roundIcon="@mipmap/ic_launcher_orange">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_3_3"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="PU Lite"
+        android:icon="@mipmap/ic_launcher_orange"
+        android:roundIcon="@mipmap/ic_launcher_orange">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_4_0"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="PU-Lite"
+        android:icon="@mipmap/ic_launcher_pink"
+        android:roundIcon="@mipmap/ic_launcher_pink">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_4_1"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="第二课堂"
+        android:icon="@mipmap/ic_launcher_pink"
+        android:roundIcon="@mipmap/ic_launcher_pink">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_4_2"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="二课"
+        android:icon="@mipmap/ic_launcher_pink"
+        android:roundIcon="@mipmap/ic_launcher_pink">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_4_3"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="PU Lite"
+        android:icon="@mipmap/ic_launcher_pink"
+        android:roundIcon="@mipmap/ic_launcher_pink">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_5_0"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="PU-Lite"
+        android:icon="@mipmap/ic_launcher_teal"
+        android:roundIcon="@mipmap/ic_launcher_teal">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_5_1"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="第二课堂"
+        android:icon="@mipmap/ic_launcher_teal"
+        android:roundIcon="@mipmap/ic_launcher_teal">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_5_2"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="二课"
+        android:icon="@mipmap/ic_launcher_teal"
+        android:roundIcon="@mipmap/ic_launcher_teal">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <activity-alias
+        android:name=".Style_5_3"
+        android:targetActivity=".MainActivity"
+        android:enabled="false"
+        android:exported="true"
+        android:label="PU Lite"
+        android:icon="@mipmap/ic_launcher_teal"
+        android:roundIcon="@mipmap/ic_launcher_teal">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+    </activity-alias>
+    <!-- ==== /外观别名 ==== -->
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

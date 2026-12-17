@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 import 'lib_api.dart';
+import 'lib_appearance.dart';
 
 /// Publish a post (campus life) with optional images (official: upload pics
 /// first, then Statuses/publish with pic = picId1;picId2;...).
@@ -101,9 +102,9 @@ class _PostNewPageState extends State<PostNewPage> {
                       width: 18,
                       height: 18,
                       child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Text('发布',
+                  : Text('发布',
                       style:
-                          TextStyle(color: Color(0xFF2F6BFF), fontSize: 14))),
+                          TextStyle(color: kPrimary, fontSize: 14))),
         ],
       ),
       body: SingleChildScrollView(
@@ -182,11 +183,11 @@ class _PostNewPageState extends State<PostNewPage> {
                 color: const Color(0xFFF2F5FA),
                 borderRadius: BorderRadius.circular(8)),
             child: Row(children: [
-              Icon(icon, size: 18, color: const Color(0xFF2F6BFF)),
+              Icon(icon, size: 18, color: kPrimary),
               const SizedBox(width: 5),
               Text(label,
-                  style: const TextStyle(
-                      fontSize: 13, color: Color(0xFF2F6BFF))),
+                  style: TextStyle(
+                      fontSize: 13, color: kPrimary)),
             ])));
   }
 }

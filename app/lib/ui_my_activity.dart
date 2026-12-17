@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'lib_api.dart';
 import 'ui_activity.dart';
 import 'ui_activity_card.dart';
+import 'lib_appearance.dart';
 
 /// 我的活动 — 官方 MyActivityAct：
 ///   tabs = 报名待审核(5) / 未开始(1) / 进行中(2) / 已结束(3) / 已完结(4)
@@ -121,7 +122,7 @@ class _MyActivityTabState extends State<_MyActivityTab>
     final text = js == 1 ? '审核中' : (js == 2 ? '已通过' : '待审核');
     final color = js == 2
         ? const Color(0xFF12B76A)
-        : (js == 1 ? const Color(0xFFFF8A00) : const Color(0xFF2F6BFF));
+        : (js == 1 ? const Color(0xFFFF8A00) : kPrimary);
     return Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
       Container(
         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),

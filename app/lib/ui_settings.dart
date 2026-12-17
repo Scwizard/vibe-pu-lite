@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 
 import 'lib_api.dart';
+import 'ui_appearance.dart';
 import 'ui_login.dart';
 import 'ui_privacy.dart';
 import 'ui_wallpaper.dart';
+import 'ui_settings_surface.dart';
+import 'lib_appearance.dart';
 
 /// 设置 — 对应官方 LutSettingAct / AccountSecurityAct / ModificationPwdAct
 class SettingsPage extends StatelessWidget {
@@ -14,7 +17,7 @@ class SettingsPage extends StatelessWidget {
     final s = Api.s;
     return Scaffold(
       appBar: AppBar(title: const Text('设置')),
-      body: ListView(children: [
+      body: SettingsSurface(child: ListView(children: [
         const SizedBox(height: 8),
         _tile(context, Icons.person_outline, '账号安全', '手机号 / 密码',
             () => Navigator.of(context).push(MaterialPageRoute(
@@ -23,17 +26,23 @@ class SettingsPage extends StatelessWidget {
             () => Navigator.of(context).push(MaterialPageRoute(
                 builder: (_) => const ChangePasswordPage()))),
         const Divider(height: 20),
-        _tile(context, Icons.wallpaper, '自定义壁纸', '从相册选择 / 恢复默认',
+        _tile(context, Icons.wallpaper, '自定义壁纸', '壁纸 / 遮罩 / 卡片透明度 / 模糊',
             () => Navigator.of(context).push(MaterialPageRoute(
                 builder: (_) => const WallpaperPage()))),
+        _tile(context, Icons.palette_outlined, '主题颜色', '标准色 / 自定义颜色',
+            () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => const ThemeColorPage()))),
+        _tile(context, Icons.apps_outlined, '应用图标与名称', '桌面图标 / 显示名称',
+            () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => const AppIdentityPage()))),
         _tile(context, Icons.privacy_tip_outlined, '隐私与使用说明', '账号数据与相机权限',
             () => Navigator.of(context).push(MaterialPageRoute(
                 builder: (_) => const PrivacyPage()))),
-        _tile(context, Icons.info_outline, '关于', 'PU-Lite v1.2.1',
+        _tile(context, Icons.info_outline, '关于', '${Appearance.instance.appName} v1.2.4',
             () => showAboutDialog(
                   context: context,
-                  applicationName: 'PU-Lite',
-                  applicationVersion: 'v1.2.1（对齐官方 7.1.39）',
+                  applicationName: Appearance.instance.appName,
+                  applicationVersion: 'v1.2.4（对齐官方 7.1.39）',
                   children: const [
                     Text('基于公开协议复刻的轻量客户端，'
                         '数据全部来自 PocketUni 官方服务端。'),
@@ -81,14 +90,14 @@ class SettingsPage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 30),
-      ]),
+      ])),
     );
   }
 
   Widget _tile(BuildContext c, IconData icon, String title, String sub,
       VoidCallback onTap) {
     return ListTile(
-      leading: Icon(icon, color: const Color(0xFF2F6BFF)),
+      leading: Icon(icon, color: kPrimary),
       title: Text(title, style: const TextStyle(fontSize: 14)),
       subtitle: Text(sub,
           style: const TextStyle(fontSize: 12, color: Colors.grey)),
@@ -106,9 +115,9 @@ class AccountSecurityPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('账号安全')),
-      body: ListView(children: [
+      body: SettingsSurface(child: ListView(children: [
         ListTile(
-          leading: const Icon(Icons.phone_android, color: Color(0xFF2F6BFF)),
+          leading: Icon(Icons.phone_android, color: kPrimary),
           title: const Text('手机号', style: TextStyle(fontSize: 14)),
           subtitle: const Text('用于短信验证登录',
               style: TextStyle(fontSize: 12, color: Colors.grey)),
@@ -117,7 +126,7 @@ class AccountSecurityPage extends StatelessWidget {
               builder: (_) => const BindPhonePage())),
         ),
         ListTile(
-          leading: const Icon(Icons.lock_outline, color: Color(0xFF2F6BFF)),
+          leading: Icon(Icons.lock_outline, color: kPrimary),
           title: const Text('登录密码', style: TextStyle(fontSize: 14)),
           subtitle: const Text('建议每 6 个月更换一次',
               style: TextStyle(fontSize: 12, color: Colors.grey)),
@@ -130,7 +139,7 @@ class AccountSecurityPage extends StatelessWidget {
           child: Text('账号：${Api.s.userName}\n学校：${Api.s.schoolName}',
               style: const TextStyle(fontSize: 12, color: Colors.grey, height: 1.7)),
         ),
-      ]),
+      ])),
     );
   }
 }
@@ -196,7 +205,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('修改密码')),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
+      body: SettingsSurface(child: ListView(padding: const EdgeInsets.all(16), children: [
         _field(_old, '原始密码'),
         const SizedBox(height: 12),
         _field(_new, '新密码（6-16 位）'),
@@ -222,7 +231,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
         const SizedBox(height: 16),
         const Text('修改成功后当前设备会退出登录，请用新密码重新登录。',
             style: TextStyle(fontSize: 12, color: Colors.grey)),
-      ]),
+      ])),
     );
   }
 
@@ -309,7 +318,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('绑定手机号')),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
+      body: SettingsSurface(child: ListView(padding: const EdgeInsets.all(16), children: [
         TextField(
           controller: _phone,
           keyboardType: TextInputType.phone,
@@ -360,7 +369,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
                 : const Text('确认绑定'),
           ),
         ),
-      ]),
+      ])),
     );
   }
 }

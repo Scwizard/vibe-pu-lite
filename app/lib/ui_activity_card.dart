@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'lib_appearance.dart';
 
 /// 活动卡片 —— 收藏 / 我的活动 / 已评价 / 待办 共用。
 /// 字段全部来自服务端 ActivityInfoEntity：
@@ -44,7 +45,7 @@ class ActivityCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       elevation: 0,
-      color: Colors.white,
+      color: kSurface,
       shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
           side: BorderSide(color: Colors.grey.shade200)),

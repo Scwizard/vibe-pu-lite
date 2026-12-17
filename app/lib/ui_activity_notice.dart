@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'lib_api.dart';
+import 'lib_appearance.dart';
 
 /// 活动公告 — 官方 ActivityNoticesAct
 /// 接口：POST apis/activity/news/list {activityId,page,limit}
@@ -115,7 +116,7 @@ class _ActivityNoticePageState extends State<ActivityNoticePage> {
                             .toList();
                         return Card(
                           elevation: 0,
-                          color: Colors.white,
+                          color: kSurface,
                           margin: const EdgeInsets.only(bottom: 8),
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
